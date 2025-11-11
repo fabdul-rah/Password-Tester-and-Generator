@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Password Strength Tester & Generator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Password Strength Tester & Generator</h1>
+        <p class="subtitle">Test your password strength and generate secure passwords instantly.</p>
+
+        <!-- Strength Indicator -->
+        <div class="strength-indicator">
+            <span class="strength-badge" data-level="very-weak">Very weak</span>
+            <span class="strength-badge" data-level="weak">Weak</span>
+            <span class="strength-badge" data-level="good">Good</span>
+            <span class="strength-badge" data-level="strong">Strong</span>
+            <span class="strength-badge" data-level="very-strong">Very strong</span>
+        </div>
+
+        <!-- Test Password Section -->
+        <div class="test-section">
+            <h2 style="font-size: 20px; font-weight: 600; color: #1a1a1a; margin-bottom: 16px;">Test Your Password</h2>
+            <div class="test-input-wrapper">
+                <input type="password" id="test-input" class="test-input" placeholder="Type or paste a password to test its strength..." autocomplete="off">
+                <button type="button" class="toggle-visibility" id="toggle-visibility">👁️</button>
+            </div>
+            <div class="feedback" id="feedback"></div>
+        </div>
+
+        <!-- Generator Controls -->
+        <div class="controls-section">
+            <h2 style="font-size: 20px; font-weight: 600; color: #1a1a1a; margin-bottom: 24px; padding-top: 40px; border-top: 1px solid #e5e7eb;">Generate Strong Password</h2>
+            
+            <!-- Password Display Box -->
+            <div class="password-display-box" id="password-display-box">
+                <span class="password-text password-placeholder" id="password-text">Your password will appear here</span>
+                <button class="copy-btn-inline" id="copy-btn-inline">Copy</button>
+            </div>
+
+            <div class="control-group">
+                <label class="control-label">Password length: <span id="length-display">16</span></label>
+                <div class="length-control">
+                    <input type="range" id="length-slider" class="length-slider" min="8" max="64" value="16" step="1">
+                    <span class="length-value" id="length-value">16</span>
+                </div>
+            </div>
+
+            <div class="control-group">
+                <label class="control-label">Characters used:</label>
+                <div class="char-types">
+                    <button class="char-type-btn active" id="char-uppercase" data-type="uppercase">ABC</button>
+                    <button class="char-type-btn active" id="char-lowercase" data-type="lowercase">abc</button>
+                    <button class="char-type-btn active" id="char-numbers" data-type="numbers">123</button>
+                    <button class="char-type-btn active" id="char-symbols" data-type="symbols">#$&</button>
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <button class="btn-primary" id="generate-btn">Generate Password</button>
+            </div>
+        </div>
+
+        <div class="privacy-note">
+            <strong>🔐 Privacy First:</strong> All password processing happens locally in your browser. No data is sent to any server.
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
